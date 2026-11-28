@@ -1,0 +1,23 @@
+//
+// SPDX-FileCopyrightText: 2024 The LineageOS Project
+// SPDX-FileCopyrightText: PixelExperience-Reborn
+// SPDX-License-Identifier: Apache-2.0
+//
+// The stock Xiaomi IMS and telephony apps (org.codeaurora.ims and
+// com.qti.phone of HyperOS, shipped by device/xiaomi/sm8450-common) call
+// android.telephony.TelephonyBaseUtilsStub.isMiuiRom()Z, a class of the
+// HyperOS framework. The device puts this library on the boot classpath
+// (PRODUCT_BOOT_JARS), so every process that loads those apps finds it.
+//
+// No soong_namespace in this repository: platform-bootclasspath of
+// frameworks/base resolves PRODUCT_BOOT_JARS in the root namespace, and the
+// AOSP Soong of this project does not export namespaced modules to it (as
+// LineageOS's Soong does), so a boot jar must not be namespaced.
+
+java_library {
+    name: "xiaomi-telephony-stub",
+    installable: true,
+    provides_uses_lib: "xiaomi-telephony-stub",
+    sdk_version: "system_current",
+    srcs: ["src/**/*.java"],
+}
